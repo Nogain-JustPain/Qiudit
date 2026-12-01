@@ -4,9 +4,12 @@ const PHOTO = /\.(jpe?g|png|webp|gif|bmp|avif)$/i;
 const VIDEO = /\.(mp4|mov|m4v|webm|mkv)$/i;
 const AUDIO = /\.(mp3|wav|m4a|aac|ogg|opus|flac)$/i;
 const MUSIK = /^(musik|music|bgm)/i;
-// akhiran nama foto menentukan gerakannya, mis. "2_zoomin.jpg"; tanpa akhiran = Otomatis
+// nama atau akhiran nama foto menentukan gerakannya, mis. "zoom-in.jpg" atau "2_zoomout.jpg"; selain itu = Otomatis
 const FX_NAME = { zoomin: 'zin', zoomout: 'zout', kanan: 'panr', kiri: 'panl', diam: 'static' };
-const fxOf = (name) => FX_NAME[name.match(/[\s_-](zoomin|zoomout|kanan|kiri|diam)\.[^.]+$/i)?.[1].toLowerCase()];
+export const fxOf = (name) => {
+  const m = name.match(/(?:^|[\s_-])(zoom[\s_-]?in|zoom[\s_-]?out|kanan|kiri|diam)(?:\s*\(\d+\))?\.[^.]+$/i);
+  return m ? FX_NAME[m[1].toLowerCase().replace(/[\s_-]/g, '')] : undefined;
+};
 const byName = (a, b) => a.name.localeCompare(b.name, 'id', { numeric: true, sensitivity: 'base' });
 
 async function listDir(dir) {
